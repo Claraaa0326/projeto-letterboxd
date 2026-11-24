@@ -1,20 +1,23 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-<<<<<<< HEAD
 #include "structinfo.h"
 
+int buscarLivro(int codigo_procurado, struct info *livro); //funções que vamos usar dentro da review
+void cadastrarLivro();
 
 void review() {
-    int buscarLivro(int codigo_procurado, struct info *livro);
-    struct info livro;
-    int codigo;
-    int escolhareview;
-    int avaliacao;
-    char nomedigitado[60];
-  
-
     
+    struct info livro;
+    int codigo; //codigo que o usuario vai digitar
+    int escolhareview; //verifica se o livro esta no arquivo ou nao
+    int avaliacao;    //guarda a avaliacao do usuario
+    char nomedigitado[60]; //nome que o usuario vai digitar
+    char textoreview[500]; //string que guarda a review
+    FILE *reviewusuario;  //arquivo que guarda as notas e as review
+    int encontrou; //localiza se o livro foi encontrado
+    
+  
      printf("Digite o nome do livro\n");//digitar o nome do livro
      fgets(nomedigitado, sizeof(nomedigitado), stdin);
      // guarda na variavel livro.nome, o tamanho maximo é dado por sizeof e stdin é o tipo da entrada, nesse caso o teclado.
@@ -25,13 +28,12 @@ void review() {
      printf("Digite o codigo do livro\n");//digitar o codigo
      scanf("%d", &codigo);
      printf("Codigo digitado: %d\n",codigo);
+     
 
-    
-
-     int encontrou = buscarLivro(codigo, &livro);
+      encontrou = buscarLivro(codigo, &livro); // chama a funcao que abre e le o arquivo estante
 
  
-     if(encontrou) {
+     if(encontrou) { //se encontrou verifica se o nome digitado pertence ao codigo
         if(strcmp(nomedigitado, livro.nome) !=0) {
         printf("o nome informado nao pertence ao codigo digitado\n");
          return;
@@ -44,79 +46,47 @@ void review() {
         printf("Genero: %s\n", livro.genero);
      }
         else {
-         printf("Livro nao encontrado. Deseja cadastra-lo\n");
+         printf("Livro nao encontrado. Deseja cadastra-lo\n"); //da a opcao ao usuario
          printf("1- sim \n 2- nao");
          scanf("%d", &escolhareview);
 
-           if(escolhareview == 1) {
+           if(escolhareview == 1) { //se escolheu 1 vai chamar a funcao que cadastra um novo livro
                  cadastrarLivro(); // Chama o cadastro direto aqui!
-            }   else if(escolhareview == 2) {
+            }   else if(escolhareview == 2) { 
                  return; // Apenas sai da função review e volta para o menu da main normalmente
                 }  
         }
 
     
-     printf("Avalie o livro (0-5)\n");
-     scanf("%d", &avaliacao);
-=======
+     printf("Avalie o livro (0-5)\n"); //pede a avaliacao
+     scanf("%d", &avaliacao); //le a avaliacao
 
-void cadastrarLivro(); 
+      
+       while(avaliacao < 0 || avaliacao > 5) { //condicao para que o usuario digite ate o numero ficar certo
+         printf("avaliacao invalida, digite novamente");
+          scanf("%d", &avaliacao);
+        }
+        getchar(); //limpa o lixo que ficou apos a leitura da avaliacao
 
-struct info {
-    char genero[20];
-    char nome[50];
-    char autor[50];
-    int ano;
-    int codigo;
-};
+     printf("digite sua review\n"); //pede a review
+      fgets(textoreview, 500, stdin); //le a review
+      textoreview[strcspn(textoreview, "\n")] = '\0'; //tira o /n do final
 
-void review() {
-    
-    struct info livro;
-    char nome[20] = "moby dick";
-    int escolhareview;
-    int avaliacao;
-    int codigo;
+      reviewusuario = fopen("reviewusuario.txt", "a"); //abre o arquivo que vai guardar as reviews
 
-    printf("Digite o nome do livro\n");//digitar o nome do livro
-    fgets(livro.nome, sizeof(livro.nome), stdin);
-    // guarda na variavel livro.nome, o tamanho maximo é dado por sizeof e stdin é o tipo da entrada, nesse caso o teclado.
-    livro.nome[strcspn(livro.nome, "\n")] = '\0';
-    // Remove o "Enter" (\n) que o fgets salvou no final da string.
-    printf("Nome digitado: %s\n", livro.nome);
+       if(reviewusuario == NULL) {  //ver se o arquivo abre ou nao
+           printf("não foi possivel abrir o arquivo\n");
+           return ;     
+       }
+          fprintf(reviewusuario, "%d|", codigo); //digita o codigo da review no arquivo
+          fprintf(reviewusuario, "%d|", avaliacao); //digita a avaliacao no arquivo
+          fprintf(reviewusuario,"%s\n", textoreview); //digita a review no arquivo
 
-    printf("Digite o codigo do livro\n");//digitar o codigo
-    fgets(livro.codigo, sizeof(livro.codigo), stdin);
-    livro.nome[strcspn(livro.codigo, "\n")] = '\0';
-    printf("Codigo digitado: %s\n", livro.codigo);
+          //como o arquivo vai ficar: codigo|nota|review
 
-    if(strcmp(livro.codigo, codigo) != 0) {   
-    printf("O livro nao foi encontrado. Deseja cadastra-lo?\n");
-    printf("1- sim \n 2- nao\n");
-    scanf("%d", &escolhareview);
+          fclose(reviewusuario); //fecha o arquivo
 
-    if(escolhareview == 1) {
-        cadastrarLivro(); // Chama o cadastro direto aqui!
-    } else if(escolhareview == 2) {
-        return; // Apenas sai da função review e volta para o menu da main normalmente
-    }   
+           printf("review adicionada com sucesso!\n");
+
     }
 
-    printf("autor: %s\n", livro.autor);
-    printf("ano de lancamento: %d\n", livro.ano);
-    printf("genero: %s\n", livro.genero);
-    
-    printf("Avalie o livro (0-5)\n");
-    scanf("%d", &avaliacao);
->>>>>>> 9fd0fd6b0c03672fc376bc200bc2ca41458365e0
-
-    while(avaliacao < 0 || avaliacao > 5) {
-        printf("Avaliacao invalida, digite novamente\n");
-        printf("Avalie o livro (0-5)\n");
-        scanf("%d", &avaliacao);
-    }
-
-    printf("Escreva sua review\n");
-    // ler a review e salvar em um arquivo
-    printf("Review salva\n");
-}

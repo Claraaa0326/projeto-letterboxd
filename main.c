@@ -2,21 +2,11 @@
 #include <stdlib.h>
 #include <string.h>
 #include <windows.h>
-<<<<<<< HEAD
+#include "livros.h"
 #include "structinfo.h"
-=======
->>>>>>> 9fd0fd6b0c03672fc376bc200bc2ca41458365e0
 
 
-void cadastrarLivro();
-void listaDesejos();
-void relatorio();
 void review();
-<<<<<<< HEAD
-int buscarLivro(int codigo_procurado, struct info *livro);
-=======
-void buscarLivro();
->>>>>>> 9fd0fd6b0c03672fc376bc200bc2ca41458365e0
 
 int main() {
 
@@ -25,11 +15,6 @@ int main() {
 
     int escolha = 0;
 
-struct info livro;
-int codigo;
-
-
-    
     while(escolha != 6){
         printf("_______ESTANTE COMPARTILHADA______\n\n");
         printf("_______MENU______\n");
@@ -46,19 +31,19 @@ int codigo;
 
         switch (escolha) {
             case 1:
-                review();
+                //review();
                 break;
             case 2:
                 cadastrarLivro();
                 break;
             case 3:
-                listaDesejos();
+
                 break;
             case 4:
                 // Minhas reviews
                 break;
             case 5:
-                relatorio();
+               // relatorio();
                 break;
             case 6:
                 printf("Saindo do sistema...\n");

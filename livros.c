@@ -1,0 +1,98 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <windows.h>
+#include "structinfo.h"
+#include "livros.h"
+
+void cadastrarLivro() {
+
+    struct info livro;
+    char codigoStr[20];
+    int valido = 0;
+
+    printf("\n--- Cadastro de Livro ---\n");
+
+    while (valido == 0) {
+        printf("Digite o codigo do livro (6 digitos):\n");
+        fgets(codigoStr, sizeof(codigoStr), stdin);
+        codigoStr[strcspn(codigoStr, "\n")] = '\0';
+
+        // strlen conta o tamanho da string, strspn verifica se todos os caracteres são dígitos
+        if (strlen(codigoStr) == 6 && strspn(codigoStr, "0123456789") == 6) {
+            livro.codigo = atoi(codigoStr);
+            // a função atoi converte a string para inteiro
+            valido = 1;
+        } else {
+            printf("Codigo invalido! Digite exatamente 6 digitos numericos.\n");
+        }
+    }
+
+    printf("Digite o nome do livro:\n");
+    fgets(livro.nome, sizeof(livro.nome), stdin);
+    livro.nome[strcspn(livro.nome, "\n")] = '\0';
+
+    printf("Digite o autor do livro:\n");
+    fgets(livro.autor, sizeof(livro.autor), stdin);
+    livro.autor[strcspn(livro.autor, "\n")] = '\0';
+ 
+    printf("Digite o ano de publicacao:\n");
+    scanf("%d%*c", &livro.ano);
+    // %*c ignora o ultimo caractere
+    
+    printf("Digite o genero:\n");
+    fgets(livro.genero, sizeof(livro.genero), stdin);
+    livro.genero[strcspn(livro.genero, "\n")] = '\0';
+    // while (getchar() != '\n');
+
+    FILE *arq = fopen("estante.txt", "a");
+    if (arq == NULL) {
+        printf("Erro ao abrir estante.txt!\n");
+        return;
+    }
+
+    fprintf(arq, "%d|%s|%s|%d|%s\n",
+            livro.codigo, livro.nome, livro.autor, livro.ano, livro.genero);
+    fclose(arq);
+
+    printf("Livro cadastrado com sucesso!\n");
+}
+
+int buscarLivro(int codigo_procurado, struct info *livro) { //funcao 
+
+  char linha[200];
+  FILE *arquivo_estante;
+
+ arquivo_estante = fopen("estante.txt", "r"); //abrindo o arquivo
+
+    if(arquivo_estante == NULL) { //verificando se o arquivo existe
+     printf("erro\n");
+     return 0;
+   }
+
+     while(fgets(linha, sizeof(linha),arquivo_estante)!= NULL) { //while para ler o arquivo linha por linha
+
+        char *parte = strtok(linha, "|"); //separa a linha em partes, "|" é o caractere
+         (*livro).codigo = atoi(parte); //ponteiro que  acessa o codigo na struct e converte a parte para inteiro
+     
+          if((*livro).codigo == codigo_procurado) {  //verifica se o codigo do livro e igual o codigo que o usuario digitou
+           parte = strtok(NULL, "|"); //começa a ler a proxima parte da linha, apos o "|""
+           strcpy((*livro).nome, parte);
+           parte = strtok(NULL, "|");
+           strcpy((*livro).autor, parte);
+           parte = strtok(NULL, "|");
+           (*livro).ano = atoi(parte);
+           parte = strtok(NULL, "|");
+           strcpy((*livro).genero, parte);
+           
+
+           fclose(arquivo_estante); //fecha o arquivo 
+        
+           
+            return 1;
+          }
+     } 
+           fclose(arquivo_estante); //fecha o arquivo
+    
+         return 0;
+}
