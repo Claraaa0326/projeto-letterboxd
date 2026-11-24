@@ -1,19 +1,27 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <windows.h>
+#include "structinfo.h"
 
-struct info {
-    char nome[50];
-    char autor[50];
-    int ano;
-};
 
-// Protótipos das funções
-void biblioteca();
+void cadastrarLivro();
+void listaDesejos();
+void relatorio();
 void review();
+int buscarLivro(int codigo_procurado, struct info *livro);
 
 int main() {
+
+    SetConsoleOutputCP(CP_UTF8);
+    SetConsoleCP(CP_UTF8);
+
     int escolha = 0;
+
+struct info livro;
+int codigo;
+
+
     
     while(escolha != 6){
         printf("_______ESTANTE COMPARTILHADA______\n\n");
@@ -34,16 +42,16 @@ int main() {
                 review();
                 break;
             case 2:
-                // Função de novo cadastro
+                cadastrarLivro();
                 break;
             case 3:
-                // Listas de desejos
+                listaDesejos();
                 break;
             case 4:
                 // Minhas reviews
                 break;
             case 5:
-                // Relatório
+                relatorio();
                 break;
             case 6:
                 printf("Saindo do sistema...\n");

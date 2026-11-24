@@ -1,0 +1,36 @@
+790661|O Alienista|Machado de Assis|1882|Novela
+268170|A Mão e a Luva|Machado de Assis|1874|Romance
+792555|Dom Casmurro|Machado de Assis|1889|Romance
+452214|Memórias Póstunas de Bras Cubas|Machado de Assis|1881|Romance
+415815|O Cortiço|Aluísio  Azevedo|1890|Romance
+370888|A Metamorfose|Franz Kafka|1915|Novela
+276279|A Revolução dos Bichos|Geroge Orwell|1945|Fábula
+906360|Os Miseráveis|Victor Hugo|1862|Romance
+740885|O Jogador|Fiódor Dostoiévski|1867|Romance
+584853|A Divina Comédia|Dante Alighieri|1472|Poema
+471686|O Conde de Monte Cristo|Alexandre Dumas|1844|Aventura
+014865|Dom Quixote|Miguel de Cervantes|1605|Romance
+034533|Triste fim de Policarpo Quaresma|1915|Lima Barreto
+936894|Macunaíma|Mário de Andrade|1928|Romance
+511874|Madame Bovary|Gustave Flaubert|1857|Romance
+575288|Hamlet|Shakespeare|1603|Tragédia
+299189|Senhora|José de Alencar|1875|Romance
+466440|Campo Geral|João Guimarães Rosa|1956|Novela
+706979|Romeu e Julieta|Shakespeare|Trágedia
+728912|O Gato Preto|Edgar Allan Poe|1843||Conto
+527162|Orgulho e Preconceito|Jane Austen|1813|Romance
+576127|Viagem ao Centro da Terra|Júlio Verne|Ficção
+790827|A Megera Domada|Shakespeare|1623|Cómedia
+915530|Os três Mosqueteiros|Alexandre Dumas|Aventura
+140460|Frankenstein|Mary Shelley|Romance
+579717|Auto da Barca do Inferno|Gil Vicente|1517|Auto teatral
+469138|Moby-Dick|Herman Melville1851|Aventura
+424169|O céu para os bastardos|Lilia Guerra|2023|Romance
+806105|Becos da memória| Conceição Evaristo|2006|Romance
+167771|Os Sertões|Euclides da cunha|1902|Ensaio
+A Pata da Gazela | José de Alencar
+Crime e Castigo | Fiódor Dostoiévski 
+Vidas Secas | Graciliano Ramos
+Alice no País das Maravilhas | Lewis Carroll
+Do Livro do Desassossego | Fernando Pessoa
+Helena | Machado de Assis
