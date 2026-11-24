@@ -2,14 +2,21 @@
 #include <stdlib.h>
 #include <string.h>
 #include <windows.h>
+<<<<<<< HEAD
 #include "structinfo.h"
+=======
+>>>>>>> 9fd0fd6b0c03672fc376bc200bc2ca41458365e0
 
 
 void cadastrarLivro();
 void listaDesejos();
 void relatorio();
 void review();
+<<<<<<< HEAD
 int buscarLivro(int codigo_procurado, struct info *livro);
+=======
+void buscarLivro();
+>>>>>>> 9fd0fd6b0c03672fc376bc200bc2ca41458365e0
 
 int main() {
 
