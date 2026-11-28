@@ -103,3 +103,102 @@ void lista_desejo () {
                     }               
         }
 }
+
+  void minhas_reviews() {
+   char linha_review[200];
+   int esc_minhasreviews;
+   FILE *arquivo_minhasreviews;
+   struct info livro;
+   char *parte;
+   int codigo, avaliacao;
+   char review[200];
+   int encontrou = 0;
+   char statusTexto[10];
+   char data[10];
+   int capitulo;
+   
+   
+    printf("Deseja acessar Minhas Reviews?\n");
+    printf("(1)Sim  (2)Nao\n");
+    scanf("%d", &esc_minhasreviews);
+
+      while (esc_minhasreviews != 1 && esc_minhasreviews !=2){
+        printf("Escolha invalida, digite novamente\n");
+        printf("(1)Sim  (2)Nao\n");
+        scanf("%d", &esc_minhasreviews);
+      }
+
+        if(esc_minhasreviews == 2) {
+          return;
+        }
+
+        if(esc_minhasreviews == 1) {
+
+         arquivo_minhasreviews = fopen("reviewusuario.txt", "r");
+
+          if(arquivo_minhasreviews == NULL) {
+             printf("Nao foi possivel abrir o arquivo.\n");
+             return;
+          }
+
+            while(fgets(linha_review, sizeof(linha_review),arquivo_minhasreviews)!= NULL) { 
+
+                    parte = strtok(linha_review, "|"); 
+                    codigo = atoi(parte); 
+
+                    parte = strtok(NULL, "|");
+                    strcpy(statusTexto,parte);
+                      
+                      if(strcmp(statusTexto, "Lido") == 0) {
+                       parte = strtok(NULL, "|");
+                       strcpy(data,parte);
+                     }
+
+                      if(strcmp(statusTexto, "Lendo") == 0) {
+                        parte = strtok(NULL, "|");
+                        capitulo = atoi(parte);
+                      }
+                     parte = strtok(NULL, "|");
+                     avaliacao = atoi(parte);
+
+                     parte = strtok(NULL, "|");
+                     strcpy(review, parte);
+                     review[strcspn(review, "\n")] = '\0';
+
+
+                      encontrou = buscarLivro(codigo, &livro);
+
+                        if(encontrou) {
+
+                          if(strcmp(statusTexto,"Lido") == 0) {
+
+                           printf("Codigo: %d\n", livro.codigo);
+                           printf("Nome: %s\n", livro.nome);
+                           printf("Status: %s\n", statusTexto);
+                           printf("Data: %s", data);
+                           printf("Nota: %d\n", avaliacao);
+                           printf("Review: %s\n", review);
+                           printf("____________________________________\n");
+                          }
+
+                          if(strcmp(statusTexto,"Lendo") == 0) {
+
+                           printf("Codigo: %d\n", livro.codigo);
+                           printf("Nome: %s\n", livro.nome);
+                           printf("Status: %s\n", statusTexto);
+                           printf("Capitulo: %d", capitulo);
+                           printf("Nota: %d\n", avaliacao);
+                           printf("Review: %s\n", review);
+                           printf("____________________________________\n");
+                          }
+                        }
+                          
+                          else{
+                            printf("erro ao encontrar o livro\n");
+                            
+                          }
+               
+            }
+               fclose(arquivo_minhasreviews);
+          }
+}
