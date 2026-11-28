@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include "structinfo.h"
+#include "../headers/structinfo.h"
 
 int buscarLivro(int codigo_procurado, struct info *livro); //funções que vamos usar dentro da review
 void cadastrarLivro();
@@ -10,7 +10,7 @@ void review() {
     
     struct info livro;
     int codigo; //codigo que o usuario vai digitar
-    int escolhareview; //verifica se o livro esta no arquivo ou nao
+    int escolhareview;//verifica se o livro esta no arquivo ou nao
     int avaliacao;    //guarda a avaliacao do usuario
     char nomedigitado[60]; //nome que o usuario vai digitar
     char textoreview[500]; //string que guarda a review

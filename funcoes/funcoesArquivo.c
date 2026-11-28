@@ -1,0 +1,105 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include "../headers/structinfo.h"
+#include "../headers/livros.h"
+#include "../headers/funcoesArquivo.h"
+
+void lista_desejo () {
+    char livro_desejado[60]; // o que o usuario vai digitar 
+    struct  info livro;
+    FILE *arquivo_lista;
+    int escolha_lista;
+    FILE *arquivo_estante;
+    char linha[200];
+    char *parte;
+    int encontrou = 0;
+
+    
+
+    printf("Deseja adicionar um livro a lista de desejos?\n");
+    printf("(1)Sim (2)Nao\n");
+    scanf("%d", &escolha_lista);
+    getchar();
+
+        while(escolha_lista != 1 && escolha_lista !=2) {
+         printf("escolha invalida, digite novamente");
+         scanf("%d", &escolha_lista);
+         getchar();
+        }
+      
+        if(escolha_lista == 2) {
+            return;
+        }
+    
+        if(escolha_lista == 1) {
+
+             printf("Digite o nome do livro desejado\n");
+             fgets(livro_desejado, 60, stdin);
+             livro_desejado[strcspn(livro_desejado, "\n")] = '\0';
+
+              arquivo_estante = fopen("../arquivos/estante.txt", "r");
+
+               if(arquivo_estante == NULL) {
+                  printf("nao foi possivel abrir o arquivo\n");
+                  return;
+               }
+
+
+
+                while(fgets(linha, sizeof(linha),arquivo_estante)!= NULL) { 
+
+                    parte = strtok(linha, "|"); 
+                    (livro).codigo = atoi(parte); 
+                    parte = strtok(NULL, "|");
+                     strcpy((livro).nome, parte);
+
+                       if(strcmp(livro_desejado, parte)==0) {
+                          
+                         parte = strtok(NULL, "|");
+                         strcpy((livro).autor, parte);
+                         parte = strtok(NULL, "|");
+                         (livro).ano = atoi(parte);
+                         parte = strtok(NULL, "|");
+                         strcpy((livro).genero, parte);
+                         livro.genero[strcspn(livro.genero, "\n")] = '\0';
+                          encontrou =1;
+                          break;
+                       }
+                     
+                }
+
+                     fclose(arquivo_estante); //fecha o arquivo 
+                  
+                    if(encontrou == 1) {
+
+                        arquivo_lista = fopen("../arquivos/listadesejo.txt", "a");
+                        
+                        if(arquivo_lista == NULL) {
+                         printf("nao foi possivel abrir o arquivo\n");
+                         return;
+                        }
+
+                      fprintf(arquivo_lista, "%d|", livro.codigo);
+                      fprintf(arquivo_lista, "%s|", livro.nome);
+                      fprintf(arquivo_lista, "%s\n", livro.autor);
+
+                      fclose(arquivo_lista);
+
+                       printf("livro adicionado a lista de desejos\n"); 
+                    }
+                
+                    else {
+                     printf("Livro nao encontrado. Deseja cadastra-lo\n"); 
+                     printf("1- sim \n 2- nao");
+                     scanf("%d", &escolha_lista);
+                    
+                      if(escolha_lista == 1) { 
+                         cadastrarLivro(); 
+                       }          
+                         else if(escolha_lista == 2) { 
+                          return; 
+                         }  
+                    }               
+        }
+}

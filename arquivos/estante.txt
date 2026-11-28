@@ -24,9 +24,11 @@
 915530|Os três Mosqueteiros|Alexandre Dumas|Aventura
 140460|Frankenstein|Mary Shelley|Romance
 579717|Auto da Barca do Inferno|Gil Vicente|1517|Auto teatral
-469138|Moby-Dick|Herman Melville1851|Aventura
+469138|Moby-Dick|Herman Melville|1851|Aventura
 424169|O céu para os bastardos|Lilia Guerra|2023|Romance
 806105|Becos da memória| Conceição Evaristo|2006|Romance
 167771|Os Sertões|Euclides da cunha|1902|Ensaio
-123456|Coraline|Lia Sarah|Suspense|2000
+123456|Coraline|Lia Sarah|2000|Suspense
 101010|As Crônicas de Nárnia|Lia Sarah 2|1970|Aventura
+123483|Para todos os garotos que já amei|Jenny Han|2019|Romance
+123021|A culpa é das estrelas|John Green|2012|Drama

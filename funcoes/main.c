@@ -2,9 +2,8 @@
 #include <stdlib.h>
 #include <string.h>
 #include <windows.h>
-#include "livros.h"
-#include "structinfo.h"
-
+#include "../headers/livros.h"
+#include "../headers/structinfo.h"
 
 void review();
 
@@ -31,19 +30,19 @@ int main() {
 
         switch (escolha) {
             case 1:
-                //review();
+                review();
                 break;
             case 2:
                 cadastrarLivro();
                 break;
             case 3:
-
+                // listasDeDesejos();
                 break;
             case 4:
-                // Minhas reviews
+                // minhas_reviews();
                 break;
             case 5:
-               // relatorio();
+                // relatorio();
                 break;
             case 6:
                 printf("Saindo do sistema...\n");

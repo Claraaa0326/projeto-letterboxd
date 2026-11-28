@@ -2,8 +2,8 @@
 #include <stdlib.h>
 #include <string.h>
 #include <windows.h>
-#include "structinfo.h"
-#include "livros.h"
+#include "../headers/structinfo.h"
+#include "../headers/livros.h"
 
 void cadastrarLivro() {
 
@@ -18,16 +18,46 @@ void cadastrarLivro() {
         fgets(codigoStr, sizeof(codigoStr), stdin);
         codigoStr[strcspn(codigoStr, "\n")] = '\0';
 
-        // strlen conta o tamanho da string, strspn verifica se todos os caracteres são dígitos
         if (strlen(codigoStr) == 6 && strspn(codigoStr, "0123456789") == 6) {
             livro.codigo = atoi(codigoStr);
-            // a função atoi converte a string para inteiro
             valido = 1;
         } else {
             printf("Codigo invalido! Digite exatamente 6 digitos numericos.\n");
         }
     }
 
+    // 1. Compara o código digitado com os códigos já salvos no estante.txt
+    FILE *arquivoLeitura = fopen("../arquivos/estante.txt", "r");
+    char linha[256];
+    char *campoCodigo;
+    int duplicado = 0;
+
+    if (arquivoLeitura != NULL) {
+        while (fgets(linha, sizeof(linha), arquivoLeitura) != NULL) {
+            if (linha[0] == '\n' || linha[0] == '\r' || linha[0] == '\0') {
+                continue;
+            }
+
+            campoCodigo = strtok(linha, "|");
+            if (campoCodigo == NULL) {
+                continue;
+            }
+
+            if (atoi(campoCodigo) == livro.codigo) {
+                duplicado = 1;
+                break;
+            }
+        }
+        fclose(arquivoLeitura);
+    }
+
+    // 2. Se já existe, avisa e encerra antes de pedir o resto dos dados
+    if (duplicado == 1) {
+        printf("Esse livro ja esta cadastrado!\n");
+        return;
+    }
+
+    // 3. Se não existe, segue para o cadastro normal
     printf("Digite o nome do livro:\n");
     fgets(livro.nome, sizeof(livro.nome), stdin);
     livro.nome[strcspn(livro.nome, "\n")] = '\0';
@@ -35,25 +65,24 @@ void cadastrarLivro() {
     printf("Digite o autor do livro:\n");
     fgets(livro.autor, sizeof(livro.autor), stdin);
     livro.autor[strcspn(livro.autor, "\n")] = '\0';
- 
+
     printf("Digite o ano de publicacao:\n");
     scanf("%d%*c", &livro.ano);
-    // %*c ignora o ultimo caractere
-    
+
     printf("Digite o genero:\n");
     fgets(livro.genero, sizeof(livro.genero), stdin);
     livro.genero[strcspn(livro.genero, "\n")] = '\0';
-    // while (getchar() != '\n');
 
-    FILE *arq = fopen("estante.txt", "a");
-    if (arq == NULL) {
+    FILE *arquivo = fopen("../arquivos/estante.txt", "a");
+
+    if (arquivo == NULL) {
         printf("Erro ao abrir estante.txt!\n");
         return;
     }
 
-    fprintf(arq, "%d|%s|%s|%d|%s\n",
+    fprintf(arquivo, "%d|%s|%s|%d|%s\n",
             livro.codigo, livro.nome, livro.autor, livro.ano, livro.genero);
-    fclose(arq);
+    fclose(arquivo);
 
     printf("Livro cadastrado com sucesso!\n");
 }
@@ -63,7 +92,7 @@ int buscarLivro(int codigo_procurado, struct info *livro) { //funcao
   char linha[200];
   FILE *arquivo_estante;
 
- arquivo_estante = fopen("estante.txt", "r"); //abrindo o arquivo
+ arquivo_estante = fopen("../arquivos/estante.txt", "r"); //abrindo o arquivo
 
     if(arquivo_estante == NULL) { //verificando se o arquivo existe
      printf("erro\n");
