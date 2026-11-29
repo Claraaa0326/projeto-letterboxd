@@ -10,7 +10,6 @@
 584853|A Divina Comédia|Dante Alighieri|1472|Poema
 471686|O Conde de Monte Cristo|Alexandre Dumas|1844|Aventura
 014865|Dom Quixote|Miguel de Cervantes|1605|Romance
-034533|Triste fim de Policarpo Quaresma|1915|Lima Barreto
 936894|Macunaíma|Mário de Andrade|1928|Romance
 511874|Madame Bovary|Gustave Flaubert|1857|Romance
 575288|Hamlet|Shakespeare|1603|Tragédia
