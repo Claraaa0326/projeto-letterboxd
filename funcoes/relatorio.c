@@ -4,7 +4,19 @@
 #include "../headers/structinfo.h"
 
 void relatorio() {  
+    // Contar o número de livros cadastrados
+    int qlivros = 0;
+    struct info livro;
 
+    FILE *arquivo_estante = fopen("../arquivos/estante.txt", "r");
+
+    while (arquivo_estante != NULL && fgets(livro.nome, sizeof(livro.nome), arquivo_estante) != NULL) {
+        qlivros++;
+    }
+    if (arquivo_estante != NULL) {
+        fclose(arquivo_estante);
+    }
+    // Contar o número de livros lidos e lendo
     char linha_review[200];
     int qtd_lido = 0;
     int qtd_lendo = 0;
