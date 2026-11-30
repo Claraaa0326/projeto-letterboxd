@@ -2,8 +2,8 @@
 #include <stdlib.h>
 #include <string.h>
 #include <windows.h>
-#include "../headers/structinfo.h"
-#include "../headers/livros.h"
+#include "structinfo.h"
+#include "livros.h"
 #include <ctype.h>
 
 // Cria uma função que recebe dois textos (a e b) e devolve um int: 1 se forem iguais (ignorando maiúsculas/minúsculas)
@@ -41,7 +41,7 @@ void cadastrarLivro() {
     }
 
     // 1. Compara o código digitado com os códigos já salvos no estante.txt
-    FILE *arquivoLeitura = fopen("../arquivos/estante.txt", "r");
+    FILE *arquivoLeitura = fopen("estante.txt", "r");
     char linha[256];
     char *campoCodigo;
     int duplicado = 0;
@@ -113,7 +113,7 @@ void cadastrarLivro() {
         }
     }
 
-    FILE *arquivo = fopen("../arquivos/estante.txt", "a");
+    FILE *arquivo = fopen("estante.txt", "a");
 
     if (arquivo == NULL) {
         printf("Erro ao abrir estante.txt!\n");
@@ -132,10 +132,10 @@ int buscarLivro(int codigo_procurado, struct info *livro) { //funcao
   char linha[200];
   FILE *arquivo_estante;
 
- arquivo_estante = fopen("../arquivos/estante.txt", "r"); //abrindo o arquivo
+ arquivo_estante = fopen("estante.txt", "r"); //abrindo o arquivo
 
     if(arquivo_estante == NULL) { //verificando se o arquivo existe
-     printf("erro\n");
+     perror("estante.txt");
      return 0;
    }
 
@@ -151,7 +151,7 @@ int buscarLivro(int codigo_procurado, struct info *livro) { //funcao
            strcpy((*livro).autor, parte);
            parte = strtok(NULL, "|");
            (*livro).ano = atoi(parte);
-           parte = strtok(NULL, "|");
+           parte = strtok(NULL, "|\r\n");
            strcpy((*livro).genero, parte);
            
 

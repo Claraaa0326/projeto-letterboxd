@@ -2,8 +2,9 @@
 #include <stdlib.h>
 #include <string.h>
 #include <windows.h>
-#include "../headers/livros.h"
-#include "../headers/structinfo.h"
+#include "livros.h"
+#include "structinfo.h"
+#include "funcoesArquivo.h"
 
 void review();
 
@@ -36,7 +37,7 @@ int main() {
                 cadastrarLivro();
                 break;
             case 3:
-                // listasDeDesejos();
+                 lista_desejo();
                 break;
             case 4:
                 minhas_reviews();

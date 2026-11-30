@@ -2,8 +2,8 @@
 #include <stdlib.h>
 #include <string.h>
 #include "../headers/structinfo.h"
-#include "../headers/livros.h"
-#include "../headers/funcoesArquivo.h"
+#include "livros.h"
+#include "funcoesArquivo.h"
 
 void lista_desejo () {
     char livro_desejado[60]; // o que o usuario vai digitar 
@@ -17,7 +17,7 @@ void lista_desejo () {
 
     
 
-    printf("Deseja adicionar um livro a lista de desejos?\n");
+    printf("Deseja entrar na lista de desejos?\n");
     printf("(1)Sim (2)Nao\n");
     scanf("%d", &escolha_lista);
     getchar();
@@ -34,11 +34,19 @@ void lista_desejo () {
     
         if(escolha_lista == 1) {
 
+          printf("Deseja adicionar livro ou visualizar lista?\n");
+          printf("(1)Visualizar  (2)Adicionar\n");
+          scanf("%d", &escolha_lista);
+          getchar();
+
+            if(escolha_lista == 2) {
+
+
              printf("Digite o nome do livro desejado\n");
              fgets(livro_desejado, 60, stdin);
              livro_desejado[strcspn(livro_desejado, "\n")] = '\0';
 
-              arquivo_estante = fopen("../arquivos/estante.txt", "r");
+              arquivo_estante = fopen("estante.txt", "r");
 
                if(arquivo_estante == NULL) {
                   printf("nao foi possivel abrir o arquivo\n");
@@ -73,7 +81,7 @@ void lista_desejo () {
                   
                     if(encontrou == 1) {
 
-                        arquivo_lista = fopen("../arquivos/listadesejo.txt", "a");
+                        arquivo_lista = fopen("listadesejo.txt", "a");
                         
                         if(arquivo_lista == NULL) {
                          printf("nao foi possivel abrir o arquivo\n");
@@ -82,7 +90,8 @@ void lista_desejo () {
 
                       fprintf(arquivo_lista, "%d|", livro.codigo);
                       fprintf(arquivo_lista, "%s|", livro.nome);
-                      fprintf(arquivo_lista, "%s\n", livro.autor);
+                      fprintf(arquivo_lista, "%s|", livro.autor);
+                      fprintf(arquivo_lista, "%s\n",livro.genero);
 
                       fclose(arquivo_lista);
 
@@ -101,7 +110,45 @@ void lista_desejo () {
                           return; 
                          }  
                     }               
-        }
+            }   
+          }
+
+          if(escolha_lista == 1) {
+            
+            printf("Lista de Desejos\n");
+
+            arquivo_lista = fopen("listadesejo.txt", "r");
+
+            if(arquivo_lista == NULL) {
+              printf("Erro ao abrir o arquivo\n");
+              return;
+            }
+
+            while (fgets(linha, sizeof(linha),arquivo_lista)!= NULL){
+                    parte = strtok(linha, "|"); 
+                    (livro).codigo = atoi(parte); 
+                    
+                    parte = strtok(NULL, "|");
+                     strcpy((livro).nome, parte);
+  
+                         parte = strtok(NULL, "|");
+                         strcpy((livro).autor, parte);
+                         
+                         
+                         parte = strtok(NULL, "|");
+                         strcpy((livro).genero, parte);
+                         livro.genero[strcspn(livro.genero, "\n")] = '\0';
+
+                         printf("%d|",livro.codigo);
+                         printf("%s|",livro.nome);
+                         printf("%s|", livro.autor);
+                         printf("%s\n", livro.genero);
+
+            }
+              fclose(arquivo_lista);
+
+             
+         }
 }
 
   void minhas_reviews() {
@@ -114,7 +161,7 @@ void lista_desejo () {
    char review[200];
    int encontrou = 0;
    char statusTexto[10];
-   char data[10];
+   char data[20];
    int capitulo;
    
    
@@ -136,6 +183,8 @@ void lista_desejo () {
 
          arquivo_minhasreviews = fopen("reviewusuario.txt", "r");
 
+         printf("abrindo arquivo\n");
+
           if(arquivo_minhasreviews == NULL) {
              printf("Nao foi possivel abrir o arquivo.\n");
              return;
@@ -143,12 +192,16 @@ void lista_desejo () {
 
             while(fgets(linha_review, sizeof(linha_review),arquivo_minhasreviews)!= NULL) { 
 
+              linha_review[strcspn(linha_review, "\r\n")] = '\0';
+                    if (linha_review[0] == '\0') { 
+                     continue;
+                    }
+
                     parte = strtok(linha_review, "|"); 
                     codigo = atoi(parte); 
 
                     parte = strtok(NULL, "|");
                     strcpy(statusTexto,parte);
-                      
                       if(strcmp(statusTexto, "Lido") == 0) {
                        parte = strtok(NULL, "|");
                        strcpy(data,parte);
@@ -175,7 +228,7 @@ void lista_desejo () {
                            printf("Codigo: %d\n", livro.codigo);
                            printf("Nome: %s\n", livro.nome);
                            printf("Status: %s\n", statusTexto);
-                           printf("Data: %s", data);
+                           printf("Data: %s\n", data);
                            printf("Nota: %d\n", avaliacao);
                            printf("Review: %s\n", review);
                            printf("____________________________________\n");
@@ -186,7 +239,7 @@ void lista_desejo () {
                            printf("Codigo: %d\n", livro.codigo);
                            printf("Nome: %s\n", livro.nome);
                            printf("Status: %s\n", statusTexto);
-                           printf("Capitulo: %d", capitulo);
+                           printf("Capitulo: %d\n", capitulo);
                            printf("Nota: %d\n", avaliacao);
                            printf("Review: %s\n", review);
                            printf("____________________________________\n");

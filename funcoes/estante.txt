@@ -31,3 +31,4 @@
 101010|As Crônicas de Nárnia|Lia Sarah 2|1970|Aventura
 123483|Para todos os garotos que já amei|Jenny Han|2019|Romance
 123021|A culpa é das estrelas|John Green|2012|Drama
+875643|Homem Aranha|Clara|2007|Romance

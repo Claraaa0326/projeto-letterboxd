@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include "../headers/structinfo.h"
+#include "structinfo.h"
 
 int buscarLivro(int codigo_procurado, struct info *livro); //funções que vamos usar dentro da review
 void cadastrarLivro();
@@ -53,6 +53,7 @@ void review() {
            printf("Livro nao encontrado. Deseja cadastra-lo\n"); //da a opcao ao usuario
            printf("1- sim \n 2- nao");
            scanf("%d", &escolhareview);
+           scanf("%d%*c", &escolhareview);
 
            if(escolhareview == 1) { //se escolheu 1 vai chamar a funcao que cadastra um novo livro
                  cadastrarLivro(); // Chama o cadastro direto aqui!
@@ -66,8 +67,8 @@ void review() {
       scanf("%d", &status);
 
          if(status == 1) {
-            printf("digite a data de conclusao:\n");
-            scanf("%s", &data);
+            printf("digite a data de conclusao:\n Ex:(00/00/0000)\n"); 
+            scanf("%s", &data); 
             strcpy(statusTexto, "Lido");
             
         }
@@ -104,7 +105,7 @@ void review() {
            if(status == 1) {
              fprintf(reviewusuario, "%d|", codigo); 
              fprintf(reviewusuario, "%s|", statusTexto);
-             fprintf(reviewusuario, "s|",data);
+             fprintf(reviewusuario, "%s|",data);
              fprintf(reviewusuario, "%d|", avaliacao); 
              fprintf(reviewusuario,"%s\n", textoreview); 
            }
