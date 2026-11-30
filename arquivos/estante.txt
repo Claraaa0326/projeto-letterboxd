@@ -16,7 +16,7 @@
 299189|Senhora|José de Alencar|1875|Romance
 466440|Campo Geral|João Guimarães Rosa|1956|Novela
 706979|Romeu e Julieta|Shakespeare|Trágedia
-728912|O Gato Preto|Edgar Allan Poe|1843||Conto
+728912|O Gato Preto|Edgar Allan Poe|1843|Conto
 527162|Orgulho e Preconceito|Jane Austen|1813|Romance
 576127|Viagem ao Centro da Terra|Júlio Verne|Ficção
 790827|A Megera Domada|Shakespeare|1623|Cómedia

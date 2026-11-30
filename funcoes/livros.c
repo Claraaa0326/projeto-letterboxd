@@ -4,6 +4,20 @@
 #include <windows.h>
 #include "../headers/structinfo.h"
 #include "../headers/livros.h"
+#include <ctype.h>
+
+// Cria uma função que recebe dois textos (a e b) e devolve um int: 1 se forem iguais (ignorando maiúsculas/minúsculas)
+// ou 0 se forem diferentes. O const só promete que a função não vai alterar os textos originais que chegaram nela.
+int mesmo_genero(const char *a, const char *b) {
+    int i = 0;
+    while (a[i] != '\0' && b[i] != '\0') {
+        if (tolower((unsigned char)a[i]) != tolower((unsigned char)b[i])) {
+            return 0;
+        }
+        i++;
+    }
+    return a[i] == '\0' && b[i] == '\0';
+}
 
 void cadastrarLivro() {
 
@@ -72,6 +86,32 @@ void cadastrarLivro() {
     printf("Digite o genero:\n");
     fgets(livro.genero, sizeof(livro.genero), stdin);
     livro.genero[strcspn(livro.genero, "\n")] = '\0';
+
+    // 4. Valida se o gênero digitado pertence aos 13 gêneros permitidos
+    const char *generos_validos[13] = {
+        "Novela", "Romance", "Fábula", "Poema", "Aventura",
+        "Tragédia", "Conto", "Ficção", "Comédia", "Auto teatral",
+        "Ensaio", "Suspense", "Drama"
+    };
+
+    int generoValido = 0;
+
+    while (generoValido == 0) {
+        printf("Digite o genero:\n");
+        fgets(livro.genero, sizeof(livro.genero), stdin);
+        livro.genero[strcspn(livro.genero, "\n")] = '\0';
+
+        for (int i = 0; i < 13; i++) {
+            if (mesmo_genero(livro.genero, generos_validos[i])) {
+                generoValido = 1;
+                break;
+            }
+        }
+
+        if (generoValido == 0) {
+            printf("Genero invalido! Digite um dos generos permitidos.\n");
+        }
+    }
 
     FILE *arquivo = fopen("../arquivos/estante.txt", "a");
 

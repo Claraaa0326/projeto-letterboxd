@@ -39,7 +39,7 @@ int main() {
                 // listasDeDesejos();
                 break;
             case 4:
-                // minhas_reviews();
+                minhas_reviews();
                 break;
             case 5:
                 // relatorio();

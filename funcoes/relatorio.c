@@ -6,16 +6,18 @@
 void relatorio() {  
     // Contar o número de livros cadastrados
     int qlivros = 0;
-    struct info livro;
+    char linha[200];
 
     FILE *arquivo_estante = fopen("../arquivos/estante.txt", "r");
 
-    while (arquivo_estante != NULL && fgets(livro.nome, sizeof(livro.nome), arquivo_estante) != NULL) {
+    while (arquivo_estante != NULL && fgets(linha, sizeof(linha), arquivo_estante) != NULL) {
         qlivros++;
     }
+
     if (arquivo_estante != NULL) {
         fclose(arquivo_estante);
     }
+
     // Contar o número de livros lidos e lendo
     char linha_review[200];
     int qtd_lido = 0;
@@ -31,9 +33,9 @@ void relatorio() {
                 // "continue da onde você parou nessa mesma linha, até o próximo |"
 
         if (status != NULL) {
-            if (strcmp(status, "lido") == 0) {
+            if (strcmp(status, "Lido") == 0) {
                 qtd_lido++;
-            } else if (strcmp(status, "lendo") == 0) {
+            } else if (strcmp(status, "Lendo") == 0) {
                 qtd_lendo++;
             }
         }
