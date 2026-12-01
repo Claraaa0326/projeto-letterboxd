@@ -1,3 +1,7 @@
 790661|Lendo|5|4|livro bacana
 415815|Lido|s|5|otimo livro
 129483|Lido|11/02/2007|5|Livro fofo, leve e otimo para ler no tempo livre
+192023|Lendo|7|2|Ainda estou lendo, mas a história parece ser bem interessante e emocionante
+123483|Lido|11/02/2023|5|Livro muito fofo e que tem uma adaptação condizente na netflix
+576127|Lido|23/08/2023|4|Muito bom como paradiidatico escolar, história interessante e bem diferente
+299189|Lido|20/02/2012|0|muito chato, tedioso, linguagem dificil

@@ -2,14 +2,29 @@
 #include <stdlib.h>
 #include <string.h>
 #include "../headers/structinfo.h"
+#include <ctype.h>
+#include "../headers/review.h"
 
-int buscarLivro(int codigo_procurado, struct info *livro); //funções que vamos usar dentro da review
+//funções que vamos usar dentro da review
+int buscarLivro(int codigo_procurado, struct info *livro);
 void cadastrarLivro();
+
+int mesmo_texto(const char *a, const char *b) {
+    int i = 0;
+    while (a[i] != '\0' && b[i] != '\0') {
+        if (tolower((unsigned char)a[i]) != tolower((unsigned char)b[i])) {
+            return 0;
+        }
+        i++;
+    }
+    return a[i] == '\0' && b[i] == '\0';
+}
 
 void review() {
     
     struct info livro;
-    int codigo; 
+    int codigo;
+    char codigoTexto[7];
     int escolhareview;//verifica se o livro esta no arquivo ou nao
     int avaliacao;    
     char nomedigitado[60]; //nome que o usuario vai digitar
@@ -20,106 +35,122 @@ void review() {
     char data[20];
     int capitulo;
     char statusTexto[10];
+    int valido = 0;
 
     
-  
-     printf("Digite o nome do livro\n");//digitar o nome do livro
+     printf("\nDigite o nome do livro: ");
      fgets(nomedigitado, sizeof(nomedigitado), stdin);
-     // guarda na variavel livro.nome, o tamanho maximo é dado por sizeof e stdin é o tipo da entrada, nesse caso o teclado.
      nomedigitado[strcspn(nomedigitado, "\n")] = '\0';
      // Remove o "Enter" (\n) que o fgets salvou no final da string.
-     printf("Nome digitado: %s\n", nomedigitado);
 
-     printf("Digite o codigo do livro\n");//digitar o codigo
-     scanf("%d", &codigo);
-     printf("Codigo digitado: %d\n",codigo);
-     
+     while (valido == 0) {
+        printf("Digite o codigo do livro (6 digitos): ");
+        scanf("%6s", codigoTexto);
+        getchar();
 
-      encontrou = buscarLivro(codigo, &livro); // chama a funcao que abre e le o arquivo estante
-
-      if(encontrou) { //se encontrou verifica se o nome digitado pertence ao codigo
-         if(strcmp(nomedigitado, livro.nome) !=0) {
-            printf("o nome informado nao pertence ao codigo digitado\n");
-            return;
+        if (strlen(codigoTexto) == 6 && strspn(codigoTexto, "0123456789") == 6) {
+            livro.codigo = atoi(codigoTexto);
+            valido = 1;
+        } else {
+            printf("\nCódigo inválido! Digite exatamente 6 digitos numericos.\n");
         }
-        printf("Livro encontrado!\n");
-        printf("Codigo: %d\n", livro.codigo);
-        printf("Nome: %s\n", livro.nome);
-        printf("Autor: %s\n", livro.autor);
-        printf("Ano: %d\n", livro.ano);
-        printf("Genero: %s\n", livro.genero);
-     }
-         else {
-           printf("Livro nao encontrado. Deseja cadastra-lo\n"); //da a opcao ao usuario
-           printf("1- sim \n 2- nao");
+    }
+
+    encontrou = buscarLivro(livro.codigo, &livro);
+
+    if (encontrou) { // se encontrou o código, verifica se o nome digitado pertence a ele
+      if (!mesmo_texto(nomedigitado, livro.nome)) {
+        // Se o nome digitado não for igual ao nome do livro encontrado, exibe uma mensagem de erro e retorna
+        printf("O nome informado não pertence ao código digitado!\n");
+        return;
+      }
+      printf("\nLivro encontrado!\n");
+      printf("Código: %d\n", livro.codigo);
+      printf("Nome: %s\n", livro.nome);
+      printf("Autor: %s\n", livro.autor);
+      printf("Ano: %d\n", livro.ano);
+      printf("Gênero: %s\n", livro.genero);
+    }else{
+           printf("Livro não encontrado. Deseja cadastra-lo?\n"); //da a opcao ao usuario
+           printf("1- Sim  2- Não\n");
            scanf("%d%*c", &escolhareview);
+           //%*c remove o "Enter" (\n) que o scanf salvou no final da string.
 
-           if(escolhareview == 1) { //se escolheu 1 vai chamar a funcao que cadastra um novo livro
-                 cadastrarLivro(); // Chama o cadastro direto aqui!
-            }     else if(escolhareview == 2) { 
-                   return; // Apenas sai da função review e volta para o menu da main normalmente
-                  }  
+           if(escolhareview == 1) {
+                cadastrarLivro(); 
+            }else if(escolhareview == 2) { 
+                return; // Sai da função review e volta para o menu da main normalmente
+            }  
         }
 
-     printf("Digite o status do livro\n");
-     printf("(1)Lido  (2)Lendo\n");
-      scanf("%d", &status);
+     printf("\nDigite o status do livro - (1)Lido  (2)Lendo:\n");
+     scanf("%d", &status);
 
          if(status == 1) {
-            printf("digite a data de conclusao:\n Ex:(00/00/0000)\n"); 
+            printf("\nDigite a data de conclusão - ex:(00/00/0000)\n"); 
             scanf("%s", data); 
             strcpy(statusTexto, "Lido");
-            getchar();
-            
-        }
+            getchar();   
+           }
 
             if(status == 2) {
-             printf("digite o numero do capitulo atual:\n");
+             printf("\nDigite o número do capítulo atual - ex:(00)\n");
              scanf("%d", &capitulo);
              strcpy(statusTexto, "Lendo");
              getchar();
            }
 
-           printf("Avalie o livro (0-5)\n"); 
+           printf("\nAvalie o livro (0-5):\n"); 
            scanf("%d", &avaliacao); 
            getchar();
 
       
-         while(avaliacao < 0 || avaliacao > 5) { //condicao para que o usuario digite ate o numero ficar certo
-           printf("avaliacao invalida, digite novamente");
+         while(avaliacao < 0 || avaliacao > 5) { //Condição para verificar se a avaliação está entre 0 e 5
+           printf("Avaliação inválida! Digite novamente (0-5):\n");
            scanf("%d", &avaliacao);
+           getchar();
          }
-        getchar(); 
+         
 
-       printf("digite sua review\n"); 
+       printf("\nDigite sua review(sua opinião):"); 
        fgets(textoreview, 500, stdin); 
        textoreview[strcspn(textoreview, "\n")] = '\0'; //tira o /n do final
 
        reviewusuario = fopen("../arquivos/reviewusuario.txt", "a"); //abre o arquivo que vai guardar as reviews
 
        if(reviewusuario == NULL) {  //ver se o arquivo abre ou nao
-           printf("não foi possivel abrir o arquivo\n");
+           printf("Não foi possível abrir o arquivo\n");
            return ;     
        }
 
            if(status == 1) {
-             fprintf(reviewusuario, "%d|", codigo); 
+             fprintf(reviewusuario, "%d|", livro.codigo); 
              fprintf(reviewusuario, "%s|", statusTexto);
-             fprintf(reviewusuario, "%s|",data);
+             fprintf(reviewusuario, "%s|", data);
              fprintf(reviewusuario, "%d|", avaliacao); 
              fprintf(reviewusuario,"%s\n", textoreview); 
            }
 
            if(status == 2) {
-             fprintf(reviewusuario, "%d|", codigo); 
+             fprintf(reviewusuario, "%d|", livro.codigo); 
              fprintf(reviewusuario, "%s|", statusTexto);
-             fprintf(reviewusuario, "%d|",capitulo);
+             fprintf(reviewusuario, "%d|", capitulo);
              fprintf(reviewusuario, "%d|", avaliacao); 
              fprintf(reviewusuario,"%s\n", textoreview); 
            }
           fclose(reviewusuario); 
 
-           printf("review adicionada com sucesso!\n");
+          printf("\nReview adicionada com sucesso!\n");
+
+          printf("Deseja voltar para o menu principal?\n");
+          printf("(1)Sim  (2)Nao\n");
+          scanf("%d", &escolhareview);
+          if(escolhareview == 2) {
+            printf("Saindo do sistema...\n");
+            exit(0);
+          }else if(escolhareview == 1) {
+            return; // Sai da função review e volta para o menu da main normalmente
+          }
 
     }
 

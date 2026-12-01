@@ -1,0 +1,21 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Compilar e rodar projeto C",
+      "type": "shell",
+      "command": "gcc *.c -I../headers -o programa.exe; .\\programa.exe",
+      "options": {
+        "cwd": "${workspaceFolder}/funcoes"
+      },
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      }
+    }
+  ]
+}

@@ -12,12 +12,14 @@ int main() {
 
     SetConsoleOutputCP(CP_UTF8);
     SetConsoleCP(CP_UTF8);
+    // comandos para debugar o teclado windows
 
     int escolha = 0;
 
     while(escolha != 6){
-        printf("_______ESTANTE COMPARTILHADA______\n\n");
-        printf("_______MENU______\n");
+
+        printf("\n\n_______ESTANTE COMPARTILHADA_______\n\n");
+        printf("_______MENU_______\n");
         printf("1- Fazer review 📝\n");
         printf("2- Cadastrar novo livro 📖\n");
         printf("3- Listas de desejos ✨\n");
@@ -49,7 +51,7 @@ int main() {
                 printf("Saindo do sistema...\n");
                 break;
             default:
-                printf("Opção inválida, digite um número entre 1 e 6.\n\n");
+                printf("Opção inválida!\n Digite um número entre 1 e 6\n");
         }
     }
     return 0;
