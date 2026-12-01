@@ -32,3 +32,5 @@
 123483|Para todos os garotos que já amei|Jenny Han|2019|Romance
 123021|A culpa é das estrelas|John Green|2012|Drama
 875643|Homem Aranha|Clara|2007|Romance
+129483|O verão que mudou minha vida|Jenny Han|2003|Romance
+192023|A espera de um milagre|Stephen King|2009|Drama

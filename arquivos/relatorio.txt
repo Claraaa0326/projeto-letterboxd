@@ -1,0 +1,24 @@
+================ RELATORIO DE LEITURA ================
+Livros cadastrados: 36
+Livros na lista de desejos: 1
+Livros lidos: 2
+Livros lendo: 1
+
+--- Livros lidos por genero ---
+Novela: 0
+Romance: 2
+Fábula: 0
+Poema: 0
+Aventura: 0
+Tragédia: 0
+Conto: 0
+Ficção: 0
+Comédia: 0
+Auto teatral: 0
+Ensaio: 0
+Suspense: 0
+Drama: 0
+
+--- Genero mais lido ---
+Romance (2)
+======================================================

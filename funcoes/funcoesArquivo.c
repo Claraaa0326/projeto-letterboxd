@@ -2,8 +2,9 @@
 #include <stdlib.h>
 #include <string.h>
 #include "../headers/structinfo.h"
-#include "livros.h"
-#include "funcoesArquivo.h"
+#include "../headers/funcoesArquivo.h"
+#include "../headers/livros.h"
+#include "../headers/review.h"
 
 void lista_desejo () {
     char livro_desejado[60]; // o que o usuario vai digitar 
@@ -46,7 +47,7 @@ void lista_desejo () {
              fgets(livro_desejado, 60, stdin);
              livro_desejado[strcspn(livro_desejado, "\n")] = '\0';
 
-              arquivo_estante = fopen("estante.txt", "r");
+              arquivo_estante = fopen("../arquivos/estante.txt", "r");
 
                if(arquivo_estante == NULL) {
                   printf("nao foi possivel abrir o arquivo\n");
@@ -81,7 +82,7 @@ void lista_desejo () {
                   
                     if(encontrou == 1) {
 
-                        arquivo_lista = fopen("listadesejo.txt", "a");
+                        arquivo_lista = fopen("../arquivos/listadesejo.txt", "a");
                         
                         if(arquivo_lista == NULL) {
                          printf("nao foi possivel abrir o arquivo\n");
@@ -117,7 +118,7 @@ void lista_desejo () {
             
             printf("Lista de Desejos\n");
 
-            arquivo_lista = fopen("listadesejo.txt", "r");
+            arquivo_lista = fopen("../arquivos/listadesejo.txt", "r");
 
             if(arquivo_lista == NULL) {
               printf("Erro ao abrir o arquivo\n");
@@ -181,7 +182,7 @@ void lista_desejo () {
 
         if(esc_minhasreviews == 1) {
 
-         arquivo_minhasreviews = fopen("reviewusuario.txt", "r");
+         arquivo_minhasreviews = fopen("../arquivos/reviewusuario.txt", "r");
 
          printf("abrindo arquivo\n");
 

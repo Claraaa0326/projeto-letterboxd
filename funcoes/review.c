@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include "structinfo.h"
+#include "../headers/structinfo.h"
 
 int buscarLivro(int codigo_procurado, struct info *livro); //funções que vamos usar dentro da review
 void cadastrarLivro();
@@ -52,7 +52,6 @@ void review() {
          else {
            printf("Livro nao encontrado. Deseja cadastra-lo\n"); //da a opcao ao usuario
            printf("1- sim \n 2- nao");
-           scanf("%d", &escolhareview);
            scanf("%d%*c", &escolhareview);
 
            if(escolhareview == 1) { //se escolheu 1 vai chamar a funcao que cadastra um novo livro
@@ -68,8 +67,9 @@ void review() {
 
          if(status == 1) {
             printf("digite a data de conclusao:\n Ex:(00/00/0000)\n"); 
-            scanf("%s", &data); 
+            scanf("%s", data); 
             strcpy(statusTexto, "Lido");
+            getchar();
             
         }
 
@@ -95,7 +95,7 @@ void review() {
        fgets(textoreview, 500, stdin); 
        textoreview[strcspn(textoreview, "\n")] = '\0'; //tira o /n do final
 
-       reviewusuario = fopen("reviewusuario.txt", "a"); //abre o arquivo que vai guardar as reviews
+       reviewusuario = fopen("../arquivos/reviewusuario.txt", "a"); //abre o arquivo que vai guardar as reviews
 
        if(reviewusuario == NULL) {  //ver se o arquivo abre ou nao
            printf("não foi possivel abrir o arquivo\n");

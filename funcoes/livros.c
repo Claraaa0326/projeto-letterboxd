@@ -2,8 +2,8 @@
 #include <stdlib.h>
 #include <string.h>
 #include <windows.h>
-#include "structinfo.h"
-#include "livros.h"
+#include "../headers/structinfo.h"
+#include "../headers/livros.h"
 #include <ctype.h>
 
 // Cria uma função que recebe dois textos (a e b) e devolve um int: 1 se forem iguais (ignorando maiúsculas/minúsculas)
@@ -41,7 +41,7 @@ void cadastrarLivro() {
     }
 
     // 1. Compara o código digitado com os códigos já salvos no estante.txt
-    FILE *arquivoLeitura = fopen("estante.txt", "r");
+    FILE *arquivoLeitura = fopen("../arquivos/estante.txt", "r");
     char linha[256];
     char *campoCodigo;
     int duplicado = 0;
@@ -83,9 +83,9 @@ void cadastrarLivro() {
     printf("Digite o ano de publicacao:\n");
     scanf("%d%*c", &livro.ano);
 
-    printf("Digite o genero:\n");
-    fgets(livro.genero, sizeof(livro.genero), stdin);
-    livro.genero[strcspn(livro.genero, "\n")] = '\0';
+    // printf("Digite o genero:\n");
+    // fgets(livro.genero, sizeof(livro.genero), stdin);
+    // livro.genero[strcspn(livro.genero, "\n")] = '\0';
 
     // 4. Valida se o gênero digitado pertence aos 13 gêneros permitidos
     const char *generos_validos[13] = {
@@ -109,11 +109,13 @@ void cadastrarLivro() {
         }
 
         if (generoValido == 0) {
-            printf("Genero invalido! Digite um dos generos permitidos.\n");
+                 printf("Genero invalido! Digite um dos generos permitidos:\n"
+                     "Novela, Romance, Fábula, Poema, Aventura, Tragédia, Conto, "
+                     "Ficção, Comédia, Auto teatral, Ensaio, Suspense, Drama\n");
         }
     }
 
-    FILE *arquivo = fopen("estante.txt", "a");
+    FILE *arquivo = fopen("../arquivos/estante.txt", "a");
 
     if (arquivo == NULL) {
         printf("Erro ao abrir estante.txt!\n");
@@ -132,7 +134,7 @@ int buscarLivro(int codigo_procurado, struct info *livro) { //funcao
   char linha[200];
   FILE *arquivo_estante;
 
- arquivo_estante = fopen("estante.txt", "r"); //abrindo o arquivo
+ arquivo_estante = fopen("../arquivos/estante.txt", "r"); //abrindo o arquivo
 
     if(arquivo_estante == NULL) { //verificando se o arquivo existe
      perror("estante.txt");

@@ -2,11 +2,11 @@
 #include <stdlib.h>
 #include <string.h>
 #include <windows.h>
-#include "livros.h"
-#include "structinfo.h"
-#include "funcoesArquivo.h"
-
-void review();
+#include "../headers/livros.h"
+#include "../headers/structinfo.h"
+#include "../headers/funcoesArquivo.h"
+#include "../headers/relatorio.h"
+#include "../headers/review.h"
 
 int main() {
 
@@ -43,7 +43,7 @@ int main() {
                 minhas_reviews();
                 break;
             case 5:
-                // relatorio();
+                relatorio();
                 break;
             case 6:
                 printf("Saindo do sistema...\n");
