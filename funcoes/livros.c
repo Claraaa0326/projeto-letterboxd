@@ -19,7 +19,7 @@ int mesmo_genero(const char *a, const char *b) {
     return a[i] == '\0' && b[i] == '\0';
 }
 
-void cadastrarLivro() {
+void cadastrarLivro(int codigoPreDefinido, const char *nomePreDefinido) {
 
     struct info livro;
     char codigoStr[20];
@@ -27,20 +27,25 @@ void cadastrarLivro() {
 
     printf("\n--- Cadastro de Livro ---\n");
 
-    while (valido == 0) {
-        printf("Digite o codigo do livro (6 digitos):\n");
-        fgets(codigoStr, sizeof(codigoStr), stdin);
-        codigoStr[strcspn(codigoStr, "\n")] = '\0';
+    if (codigoPreDefinido > 0) {
+        livro.codigo = codigoPreDefinido;
+        printf("\nCodigo: %06d\n", livro.codigo);
+    } else {
+        while (valido == 0) {
+            printf("\nDigite o codigo do livro (6 digitos): ");
+            fgets(codigoStr, sizeof(codigoStr), stdin);
+            codigoStr[strcspn(codigoStr, "\n")] = '\0';
 
-        if (strlen(codigoStr) == 6 && strspn(codigoStr, "0123456789") == 6) {
-            livro.codigo = atoi(codigoStr);
-            valido = 1;
-        } else {
-            printf("Codigo invalido! Digite exatamente 6 digitos numericos.\n");
+            if (strlen(codigoStr) == 6 && strspn(codigoStr, "0123456789") == 6) {
+                livro.codigo = atoi(codigoStr);
+                valido = 1;
+            } else {
+                printf("Codigo invalido! Digite exatamente 6 digitos numericos.\n");
+            }
         }
     }
 
-    // 1. Compara o código digitado com os códigos já salvos no estante.txt
+    // 1. Compara o código com os códigos já salvos no estante.txt
     FILE *arquivoLeitura = fopen("../arquivos/estante.txt", "r");
     char linha[256];
     char *campoCodigo;
@@ -71,21 +76,23 @@ void cadastrarLivro() {
         return;
     }
 
-    // 3. Se não existe, segue para o cadastro normal
-    printf("Digite o nome do livro:\n");
-    fgets(livro.nome, sizeof(livro.nome), stdin);
-    livro.nome[strcspn(livro.nome, "\n")] = '\0';
+    // 3. Se não existe, apenas imprime o nome já informado na review ou pede um novo
+    if (nomePreDefinido != NULL && nomePreDefinido[0] != '\0') {
+        strncpy(livro.nome, nomePreDefinido, sizeof(livro.nome) - 1);
+        livro.nome[sizeof(livro.nome) - 1] = '\0';
+        printf("Nome do livro: %s\n", livro.nome);
+    } else {
+        printf("\nDigite o nome do livro: ");
+        fgets(livro.nome, sizeof(livro.nome), stdin);
+        livro.nome[strcspn(livro.nome, "\n")] = '\0';
+    }
 
-    printf("Digite o autor do livro:\n");
+    printf("\nDigite o autor do livro: ");
     fgets(livro.autor, sizeof(livro.autor), stdin);
     livro.autor[strcspn(livro.autor, "\n")] = '\0';
 
-    printf("Digite o ano de publicacao:\n");
+    printf("\nDigite o ano de publicacao: ");
     scanf("%d%*c", &livro.ano);
-
-    // printf("Digite o genero:\n");
-    // fgets(livro.genero, sizeof(livro.genero), stdin);
-    // livro.genero[strcspn(livro.genero, "\n")] = '\0';
 
     // 4. Valida se o gênero digitado pertence aos 13 gêneros permitidos
     const char *generos_validos[13] = {
@@ -97,7 +104,7 @@ void cadastrarLivro() {
     int generoValido = 0;
 
     while (generoValido == 0) {
-        printf("Digite o genero:\n");
+        printf("\nDigite o genero: ");
         fgets(livro.genero, sizeof(livro.genero), stdin);
         livro.genero[strcspn(livro.genero, "\n")] = '\0';
 
@@ -109,9 +116,9 @@ void cadastrarLivro() {
         }
 
         if (generoValido == 0) {
-                 printf("Genero invalido! Digite um dos generos permitidos:\n"
-                     "Novela, Romance, Fábula, Poema, Aventura, Tragédia, Conto, "
-                     "Ficção, Comédia, Auto teatral, Ensaio, Suspense, Drama\n");
+            printf("\nGenero inválido! Digite um dos generos permitidos:\n"
+                   "Novela, Romance, Fábula, Poema, Aventura, Tragédia, Conto, "
+                   "Ficção, Comédia, Auto teatral, Ensaio, Suspense, Drama\n");
         }
     }
 
@@ -126,7 +133,7 @@ void cadastrarLivro() {
             livro.codigo, livro.nome, livro.autor, livro.ano, livro.genero);
     fclose(arquivo);
 
-    printf("Livro cadastrado com sucesso!\n");
+    printf("\nLivro cadastrado com sucesso!\n");
 }
 
 int buscarLivro(int codigo_procurado, struct info *livro) {

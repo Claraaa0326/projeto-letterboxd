@@ -36,7 +36,7 @@ int main() {
                 review();
                 break;
             case 2:
-                cadastrarLivro();
+                cadastrarLivro(0, "");
                 break;
             case 3:
                  lista_desejo();

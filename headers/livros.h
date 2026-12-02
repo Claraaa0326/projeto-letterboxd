@@ -2,7 +2,7 @@
 #define LIVROS_H
 #include "structinfo.h"
 
-void cadastrarLivro();
+void cadastrarLivro(int codigoPreDefinido, const char *nomePreDefinido);
 
 int buscarLivro(int codigo_procurado, struct info *livro);
 

@@ -39,3 +39,7 @@
 753678|Capitães da Areia|Jorge Amado|1937|Romance
 372838|Duna|Frank Herbert|1965|Ficção
 322123|Grande Sertão: Veredas|João Guimarães Rosa|1956|Romance
+129204|Crepusculo|Stephenie Meyer|2005|Ficção
+291839|Crepusculo|Ste|200|Ficção
+132512|Drácula|Bram Stoker|1897|Suspense
+273921|A cabeça do santo|Nogueira Acioli|2014|Auto teatral

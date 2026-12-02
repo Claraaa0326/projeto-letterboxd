@@ -22,43 +22,43 @@ void lista_desejo () {
     char codigo_remove[7];
     int removido;
 
-    
+    printf("\nDeseja entrar na lista de desejos?\n");
+    printf("(1)Sim (2)Não: ");
 
-    printf("Deseja entrar na lista de desejos?\n");
-    printf("(1)Sim (2)Nao\n");
-    scanf("%d", &escolha_lista);
-    getchar();
-
-        while(escolha_lista != 1 && escolha_lista !=2) {
-         printf("escolha invalida, digite novamente");
-         scanf("%d", &escolha_lista);
-         getchar();
-        }
+    int c;
+    while (scanf("%d", &escolha_lista) != 1 || (escolha_lista != 1 && escolha_lista != 2)) {
+        while ((c = getchar()) != '\n' && c != EOF) {} // limpa o "q21" e o Enter do buffer
+        printf("Escolha inválida! Digite novamente: ");
+    }
+    while ((c = getchar()) != '\n' && c != EOF) {} // limpa o Enter final quando digitar 1 ou 2
       
-        if(escolha_lista == 2) {
-            return;
-        }
+    if(escolha_lista == 2) {
+        return;
+    }
     
-  if(escolha_lista == 1) {
+    if(escolha_lista == 1) {
 
-    printf("Escolha uma opção:\n");
-    printf("(1)Adicionar  (2)Visualizar (3)Remover livro\n");
-    scanf("%d", &escolha_lista);
+    printf("\nEscolha uma opção:\n");
+    printf("(1)Adicionar  (2)Visualizar (3)Remover livro: ");
+    while (scanf("%d", &escolha_lista) != 1 || (escolha_lista != 1 && escolha_lista != 3)) {
+        int c;
+        while ((c = getchar()) != '\n' && c != EOF) {}
+        printf("Escolha inválida! Digite novamente: ");
+    }
     getchar();
 
-    if(escolha_lista == 1) { //visualizar
+    if(escolha_lista == 1) { //Adicionar livro a lista de desejos
 
-      printf("Digite o nome do livro desejado\n");
+      printf("\nDigite o nome do livro desejado: ");
       fgets(livro_desejado, 60, stdin);
       livro_desejado[strcspn(livro_desejado, "\n")] = '\0';
 
         arquivo_estante = fopen("../arquivos/estante.txt", "r");
 
       if(arquivo_estante == NULL) {
-       printf("nao foi possivel abrir o arquivo\n");
+       printf("Não foi possivel abrir o arquivo\n");
         return;
       }
-
 
       while(fgets(linha, sizeof(linha),arquivo_estante)!= NULL) { 
 
@@ -88,7 +88,7 @@ void lista_desejo () {
         arquivo_lista = fopen("../arquivos/listadesejo.txt", "a");
                         
         if(arquivo_lista == NULL) {
-          printf("nao foi possivel abrir o arquivo\n");
+          printf("Não foi possível abrir o arquivo\n");
           return;
        }
 
@@ -99,63 +99,65 @@ void lista_desejo () {
 
         fclose(arquivo_lista);
 
-        printf("livro adicionado a lista de desejos\n"); 
+        printf("Livro adicionado a lista de desejos\n"); 
       }
                 
       else {
-        printf("Livro nao encontrado. Deseja cadastra-lo\n"); 
-        printf("1- sim \n 2- nao");
+        printf("Livro não encontrado. Deseja cadastra-lo?\n");
+        printf("(1)Sim (2)Não: ");
         scanf("%d", &escolha_lista);
-                    
-        if(escolha_lista == 1) { 
-          cadastrarLivro(); 
-        }          
-          else if(escolha_lista == 2) { 
-            return; 
-          }  
-      }               
+        getchar();
+
+        if (escolha_lista == 1) {
+          cadastrarLivro(0, livro_desejado);
+        } else if (escolha_lista == 2) {
+          return;
+        }
+      }
    }    
 
-  if(escolha_lista == 2) {
-            
-   printf("Lista de Desejos\n");
+  if(escolha_lista == 2) { //Visualizar lista de desejos
+  putchar('\n');
+  printf("Lista de Desejos\n");
 
-   arquivo_lista = fopen("../arquivos/listadesejo.txt", "r");
+  arquivo_lista = fopen("../arquivos/listadesejo.txt", "r");
 
-    if(arquivo_lista == NULL) {
-      printf("Erro ao abrir o arquivo\n");
-      return;
-    }
-
-    while (fgets(linha, sizeof(linha),arquivo_lista)!= NULL){
-      parte = strtok(linha, "|"); 
-     (livro).codigo = atoi(parte); 
-                    
-     parte = strtok(NULL, "|");
-     strcpy((livro).nome, parte);
-  
-      parte = strtok(NULL, "|");
-      strcpy((livro).autor, parte);
-                         
-                         
-      parte = strtok(NULL, "|");
-      strcpy((livro).genero, parte);
-      livro.genero[strcspn(livro.genero, "\n")] = '\0';
-
-      printf("%d|",livro.codigo);
-      printf("%s|",livro.nome);
-      printf("%s|", livro.autor);
-      printf("%s\n", livro.genero);
-
-    }
-    fclose(arquivo_lista);
+  if(arquivo_lista == NULL) {
+    printf("Erro ao abrir o arquivo\n");
+    return;
   }
-              
 
-  if(escolha_lista== 3) { //remover
+  while (fgets(linha, sizeof(linha), arquivo_lista) != NULL) {
+    if (linha[0] == '\n' || linha[0] == '\r' || linha[0] == '\0') {
+      continue;
+    }
+
+    parte = strtok(linha, "|");
+    if (parte == NULL) continue;
+    livro.codigo = atoi(parte);
+
+    parte = strtok(NULL, "|");
+    if (parte == NULL) continue;
+    strcpy(livro.nome, parte);
+
+    parte = strtok(NULL, "|");
+    if (parte == NULL) continue;
+    strcpy(livro.autor, parte);
+
+    parte = strtok(NULL, "|\r\n");
+    if (parte == NULL) continue;
+    strcpy(livro.genero, parte);
+
+    printf("%d | %s | %s | %s\n", livro.codigo, livro.nome, livro.autor, livro.genero);
+  }
+
+  fclose(arquivo_lista);
+}
+
+  if(escolha_lista== 3) { //Remover livro da lista de desejos
          
     while (valido == 0) {
-     printf("Digite o codigo do livro que deseja remover\n");
+     printf("\nDigite o codigo do livro que deseja remover: ");
      scanf("%6s", codigo_remove);
      getchar();
 
@@ -182,6 +184,7 @@ void lista_desejo () {
         removido = 1;
       } else {
         fprintf(temp, "%s", copia);
+        // Escreve a linha inteira(copia) no arquivo temporário(temp)
       }
     }
 
@@ -189,12 +192,15 @@ void lista_desejo () {
     fclose(temp);
 
     remove("../arquivos/listadesejo.txt");
+    // Remove o arquivo original da lista de desejos
+
     rename("../arquivos/temp.txt", "../arquivos/listadesejo.txt");
+    // Renomeia o arquivo temporário, temp que só tem os livros que não foram removidos para virar o novo listadesejo.txt
 
     if (removido == 1) {
-      printf("livro removido com sucesso\n");
+      printf("Livro removido com sucesso!\n");
     } else {
-      printf("codigo nao encontrado\n");
+      printf("Código não encontrado\n");
     }
     }
              

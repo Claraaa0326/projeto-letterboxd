@@ -7,7 +7,7 @@
 
 //funções que vamos usar dentro da review
 int buscarLivro(int codigo_procurado, struct info *livro);
-void cadastrarLivro();
+void cadastrarLivro(int codigoPreDefinido, const char *nomePreDefinido);
 
 int mesmo_texto(const char *a, const char *b) {
     int i = 0;
@@ -42,11 +42,11 @@ void review() {
     char copia[500];
 
       printf("Deseja fazer review?\n");
-      printf("(1)Sim  (2)Não\n");
+      printf("(1)Sim  (2)Não: ");
       scanf("%d", &escolhareview);
       getchar();
 
-      while(escolhareview != 1 || escolhareview !=2) {
+      while(escolhareview != 1 && escolhareview !=2) {
          printf("escolha invalida, digite novamente\n");
          scanf("%d", &escolhareview);
       }
@@ -60,17 +60,20 @@ void review() {
      // Remove o "Enter" (\n) que o fgets salvou no final da string.
 
      while (valido == 0) {
-        printf("Digite o codigo do livro (6 digitos): ");
-        scanf("%6s", codigoTexto);
-        getchar();
+      printf("Digite o codigo do livro (6 digitos): ");
+      scanf("%6s", codigoTexto);
 
-        if (strlen(codigoTexto) == 6 && strspn(codigoTexto, "0123456789") == 6) {
-            livro.codigo = atoi(codigoTexto);
-            valido = 1;
-        } else {
-            printf("\nCódigo inválido! Digite exatamente 6 digitos numericos.\n");
-        }
+    // Limpa tudo que sobrou na linha (espaços, caracteres extras e o '\n')
+      int c;
+      while ((c = getchar()) != '\n' && c != EOF);
+
+      if (strlen(codigoTexto) == 6 && strspn(codigoTexto, "0123456789") == 6) {
+          livro.codigo = atoi(codigoTexto);
+          valido = 1;
+      } else {
+          printf("\nCódigo inválido! Digite exatamente 6 digitos numericos.\n");
     }
+}
 
     encontrou = buscarLivro(livro.codigo, &livro);
 
@@ -86,47 +89,51 @@ void review() {
        printf("Autor: %s\n", livro.autor);
         printf("Ano: %d\n", livro.ano);
        printf("Gênero: %s\n", livro.genero);
-       }else{
-           printf("Livro não encontrado. Deseja cadastra-lo?\n"); //da a opcao ao usuario
-           printf("1- Sim  2- Não\n");
-           scanf("%d%*c", &escolhareview);
-           //%*c remove o "Enter" (\n) que o scanf salvou no final da string.
+     } else {
+    printf("Livro não encontrado. Deseja cadastra-lo?\n"); //da a opcao ao usuario
+    printf("(1)-Sim  (2)-Não: ");
+    scanf("%d%*c", &escolhareview);
+    //%*c remove o "Enter" (\n) que o scanf salvou no final da string.
 
-           if(escolhareview == 1) {
-                cadastrarLivro(); 
-            }else if(escolhareview == 2) { 
-                return; // Sai da função review e volta para o menu da main normalmente
-            }  
-        }
+    int codigo_informado = atoi(codigoTexto);
+    livro.codigo = codigo_informado; //converte o codigo digitado para inteiro e salva na struct
 
-     printf("\nDigite o status do livro - (1)Lido  (2)Lendo:\n");
+    if(escolhareview == 1) {
+        cadastrarLivro(codigo_informado, nomedigitado);
+    }else if(escolhareview == 2) { 
+        return; // Sai da função review e volta para o menu da main normalmente
+    }  
+}
+
+     printf("\nDigite o status do livro\n(1)Lido  (2)Lendo: ");
      scanf("%d", &status);
 
+     while(status != 1 && status != 2) {
+        printf("Status inválido! Digite novamente (1)Lido  (2)Lendo: ");
+        scanf("%d", &status);
+     }
          if(status == 1) {
             printf("\nDigite a data de conclusão - ex:(00/00/0000)\n"); 
             scanf("%s", data); 
             strcpy(statusTexto, "Lido");
             getchar();   
-           }
-
-            if(status == 2) {
+           }else if(status == 2) {
              printf("\nDigite o número do capítulo atual - ex:(00)\n");
              scanf("%d", &capitulo);
              strcpy(statusTexto, "Lendo");
              getchar();
-           }
+        }
+           printf("\nAvalie o livro (0-5): ");
 
-           printf("\nAvalie o livro (0-5):\n"); 
-           scanf("%d", &avaliacao); 
-           getchar();
+           int c;
+           
+      while (scanf("%d", &avaliacao) != 1 || avaliacao < 0 || avaliacao > 5) {
+        while ((c = getchar()) != '\n' && c != EOF) {}
+        printf("Avaliação inválida! Digite novamente (0-5):\n");
+      }
 
-      
-         while(avaliacao < 0 || avaliacao > 5) { //Condição para verificar se a avaliação está entre 0 e 5
-           printf("Avaliação inválida! Digite novamente (0-5):\n");
-           scanf("%d", &avaliacao);
-           getchar();
-         }
-         
+      while ((c = getchar()) != '\n' && c != EOF) {}
+  
 
        printf("\nDigite sua review(sua opinião):"); 
        fgets(textoreview, 500, stdin); 
@@ -159,7 +166,7 @@ void review() {
           printf("\nReview adicionada com sucesso!\n");
 
           printf("Deseja voltar para o menu principal?\n");
-          printf("(1)Sim  (2)Nao\n");
+          printf("(1)Sim  (2)Não: ");
           scanf("%d", &escolhareview);
           if(escolhareview == 2) {
             printf("Saindo do sistema...\n");
@@ -168,10 +175,5 @@ void review() {
             return; // Sai da função review e volta para o menu da main normalmente
           }
       }
-
-      if(escolhareview == 2) {
-         return;
-      }
-
-     } 
+} 
            
