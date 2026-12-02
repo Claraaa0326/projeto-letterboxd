@@ -227,8 +227,8 @@ void lista_desejo () {
    int removido = 0;
    
    
-    printf("Deseja acessar Minhas Reviews?\n");
-    printf("(1)Sim  (2)Nao\n");
+    printf("Deseja acessar minhas Reviews?\n");
+    printf("(1)Sim  (2)Não: ");
     scanf("%d", &esc_minhasreviews);
     fgetchar();
 
@@ -246,17 +246,17 @@ void lista_desejo () {
         if(esc_minhasreviews == 1) {
 
           printf("Escolha a opção:\n");
-          printf("(1)Ver reviews  (2)Remover review\n");
+          printf("(1)Ver reviews  (2)Remover review: ");
            scanf("%d", &esc_minhasreviews);
 
            if(esc_minhasreviews == 1) {
 
            arquivo_minhasreviews = fopen("../arquivos/reviewusuario.txt", "r");
 
-           printf("abrindo arquivo\n");
+           printf("Abrindo arquivo\n");
 
            if(arquivo_minhasreviews == NULL) {
-             printf("Nao foi possivel abrir o arquivo.\n");
+             printf("Não foi possível abrir o arquivo.\n");
              return;
            }
 
@@ -317,7 +317,7 @@ void lista_desejo () {
                         }
                           
                           else{
-                            printf("erro ao encontrar o livro\n");
+                            printf("Erro ao encontrar o livro\n");
                             
                           }
                
@@ -328,7 +328,7 @@ void lista_desejo () {
           if(esc_minhasreviews == 2) {
          
          while (valido == 0) {
-           printf("Digite o codigo da review que deseja remover\n");
+           printf("Digite o codigo da review que deseja remover: ");
            scanf("%6s", codigo_remove);
            getchar();
 
@@ -340,11 +340,12 @@ void lista_desejo () {
                }
          }
  
-            arquivo_minhasreviews = fopen("reviewusuario.txt", "r");
-            temp = fopen("temp.txt", "w");
+           arquivo_minhasreviews = fopen("../arquivos/reviewusuario.txt", "r");
+
+           temp = fopen("../arquivos/temp.txt", "w");
 
             if(arquivo_minhasreviews == NULL || temp == NULL) {
-               printf("erro ao abrir o arquivo\n");
+               printf("Erro ao abrir o arquivo\n");
                return;
             }
 
@@ -365,14 +366,15 @@ void lista_desejo () {
              fclose(arquivo_minhasreviews);
              fclose(temp);
 
-             remove("reviewusuario.txt");
-             rename("temp.txt", "reviewusuario.txt");
+             remove("../arquivos/reviewusuario.txt");
+             
+             rename("../arquivos/temp.txt", "../arquivos/reviewusuario.txt");
 
-              if(removido = 1) {
-               printf("livro removido com sucesso\n");
+              if(removido == 1) {
+               printf("\nLivro removido com sucesso!\n");
              }
               else {
-                printf("livro nao encontrado\n");
+                printf("\nLivro não encontrado\n");
               }
 
       }

@@ -18,6 +18,7 @@ void relatorio() {
     FILE *arquivo_estante = fopen("../arquivos/estante.txt", "r");
 
     while (arquivo_estante != NULL && fgets(linha, sizeof(linha), arquivo_estante) != NULL) {
+        // fim do arquivo ou erro de leitura
         linha[strcspn(linha, "\r\n")] = '\0';
         if (linha[0] == '\0') {
             continue;
@@ -28,7 +29,7 @@ void relatorio() {
             char copia_estante[200];
             strcpy(copia_estante, linha);
 
-            // Formato esperado na estante: codigo|nome|autor|ano|genero
+            
             char *cod_estante = strtok(copia_estante, "|");
             char *nome_estante = strtok(NULL, "|");
             strtok(NULL, "|"); // autor
@@ -56,6 +57,7 @@ void relatorio() {
         "Tragédia", "Conto", "Ficção", "Comédia", "Auto teatral",
         "Ensaio", "Suspense", "Drama"
     };
+
     int qtd_genero[QTD_GENEROS] = {0};
 
     // Contar o número de livros lidos, lendo e lidos por gênero
@@ -72,7 +74,6 @@ void relatorio() {
             int codigo_num = atoi(codigo);
             char *status = strtok(NULL, "|");
             char *data_ou_cap = strtok(NULL, "|"); // data (se Lido) ou capitulo (se Lendo)
-            (void)data_ou_cap;
 
             if (status != NULL) {
                 if (strcmp(status, "Lido") == 0) {
@@ -81,6 +82,7 @@ void relatorio() {
                     // Procura o livro pelo código na estante para descobrir o gênero
                     for (int i = 0; i < total_estante; i++) {
                         if (estante[i].codigo == codigo_num) {
+                            // Procura na estante o livro cujo codigo corresponde ao código da review
                             for (int g = 0; g < QTD_GENEROS; g++) {
                                 if (strcmp(estante[i].genero, generos[g]) == 0) {
                                     qtd_genero[g]++;
@@ -119,10 +121,10 @@ void relatorio() {
     }
 
     // Encontrar o gênero literário mais lido
-    int idx_mais_lido = 0;
+    int g_mais_lido = 0;
     for (int g = 1; g < QTD_GENEROS; g++) {
-        if (qtd_genero[g] > qtd_genero[idx_mais_lido]) {
-            idx_mais_lido = g;
+        if (qtd_genero[g] > qtd_genero[g_mais_lido]) {
+            g_mais_lido = g;
         }
     }
 
@@ -142,13 +144,11 @@ void relatorio() {
         }
 
         fprintf(arquivo_relatorio, "\n--- Genero mais lido ---\n");
-        if (qtd_genero[idx_mais_lido] > 0) {
-            fprintf(arquivo_relatorio, "%s (%d)\n", generos[idx_mais_lido], qtd_genero[idx_mais_lido]);
+        if (qtd_genero[g_mais_lido] > 0) {
+            fprintf(arquivo_relatorio, "%s (%d)\n", generos[g_mais_lido], qtd_genero[g_mais_lido]);
         } else {
             fprintf(arquivo_relatorio, "Nenhum\n");
         }
-
-        fprintf(arquivo_relatorio, "======================================================\n");
 
         fclose(arquivo_relatorio);
         printf("Relatorio gerado com sucesso em ../arquivos/relatorio.txt!\n");
