@@ -30,12 +30,28 @@ void review() {
     char nomedigitado[60]; //nome que o usuario vai digitar
     char textoreview[500]; //string que guarda a review
     FILE *reviewusuario;  
+    FILE *temp;
     int encontrou; //localiza se o livro foi encontrado
     int status;
     char data[20];
     int capitulo;
     char statusTexto[10];
     int valido = 0;
+    char codigo_remove[7];
+    char linha_original[500];
+    char copia[500];
+
+      printf("Deseja fazer review?\n");
+      printf("(1)Sim  (2)Não\n");
+      scanf("%d", &escolhareview);
+      getchar();
+
+      while(escolhareview != 1 || escolhareview !=2) {
+         printf("escolha invalida, digite novamente\n");
+         scanf("%d", &escolhareview);
+      }
+
+      if(escolhareview == 1) {
 
     
      printf("\nDigite o nome do livro: ");
@@ -64,13 +80,13 @@ void review() {
         printf("O nome informado não pertence ao código digitado!\n");
         return;
       }
-      printf("\nLivro encontrado!\n");
-      printf("Código: %d\n", livro.codigo);
+       printf("\nLivro encontrado!\n");
+       printf("Código: %d\n", livro.codigo);
       printf("Nome: %s\n", livro.nome);
-      printf("Autor: %s\n", livro.autor);
-      printf("Ano: %d\n", livro.ano);
-      printf("Gênero: %s\n", livro.genero);
-    }else{
+       printf("Autor: %s\n", livro.autor);
+        printf("Ano: %d\n", livro.ano);
+       printf("Gênero: %s\n", livro.genero);
+       }else{
            printf("Livro não encontrado. Deseja cadastra-lo?\n"); //da a opcao ao usuario
            printf("1- Sim  2- Não\n");
            scanf("%d%*c", &escolhareview);
@@ -151,6 +167,11 @@ void review() {
           }else if(escolhareview == 1) {
             return; // Sai da função review e volta para o menu da main normalmente
           }
+      }
 
-    }
+      if(escolhareview == 2) {
+         return;
+      }
 
+     } 
+           

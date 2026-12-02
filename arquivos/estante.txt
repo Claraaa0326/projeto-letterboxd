@@ -34,3 +34,8 @@
 875643|Homem Aranha|Clara|2007|Romance
 129483|O verão que mudou minha vida|Jenny Han|2003|Romance
 192023|A espera de um milagre|Stephen King|2009|Drama
+792435|O Retrato|Gogol|2012|ficção
+908311|O Pequeno Principe|Antonie de Saint Exupery|3883008|Romance
+753678|Capitães da Areia|Jorge Amado|1937|Romance
+372838|Duna|Frank Herbert|1965|Ficção
+322123|Grande Sertão: Veredas|João Guimarães Rosa|1956|Romance
