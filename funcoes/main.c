@@ -21,7 +21,7 @@ int main() {
         while(escolha != 6){
         printf("\n\n========================================================\n");
         printf("         Bem-vindos à nossa biblioteca virtual         \n");
-        printf("                  Ela Lia Clara Lia                     \n");
+        printf("                  Ela Lia, Clara Lia                     \n");
         printf("========================================================\n");
         printf("                       ~ MENU ~                         \n\n");
         printf("   1- Fazer review📝\n");
