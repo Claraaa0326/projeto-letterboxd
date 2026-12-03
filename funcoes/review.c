@@ -141,7 +141,7 @@ void review() {
 
        reviewusuario = fopen("../arquivos/reviewusuario.txt", "a"); //abre o arquivo que vai guardar as reviews
 
-       if(reviewusuario == NULL) {  //ver se o arquivo abre ou nao
+       if(reviewusuario == NULL) {  
            printf("Não foi possível abrir o arquivo\n");
            return ;     
        }
@@ -161,6 +161,7 @@ void review() {
              fprintf(reviewusuario, "%d|", avaliacao); 
              fprintf(reviewusuario,"%s\n", textoreview); 
            }
+
           fclose(reviewusuario); 
 
           printf("\nReview adicionada com sucesso!\n");
@@ -168,6 +169,7 @@ void review() {
           printf("Deseja voltar para o menu principal?\n");
           printf("(1)Sim  (2)Não: ");
           scanf("%d", &escolhareview);
+          
           if(escolhareview == 2) {
             printf("Saindo do sistema...\n");
             exit(0);

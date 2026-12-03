@@ -7,6 +7,7 @@
 #include "../headers/review.h"
 
 void lista_desejo () {
+  
     char livro_desejado[60]; // o que o usuario vai digitar 
     struct  info livro;
     FILE *arquivo_lista;
@@ -26,7 +27,7 @@ void lista_desejo () {
     printf("(1)Sim (2)Não: ");
 
     int c;
-    while (scanf("%d", &escolha_lista) != 1 || (escolha_lista != 1 && escolha_lista != 2)) {
+    while (scanf("%d", &escolha_lista) != 1 || (escolha_lista != 1 && escolha_lista != 2 && escolha_lista != 3)) {
         while ((c = getchar()) != '\n' && c != EOF) {} // limpa o "q21" e o Enter do buffer
         printf("Escolha inválida! Digite novamente: ");
     }
@@ -40,7 +41,7 @@ void lista_desejo () {
 
     printf("\nEscolha uma opção:\n");
     printf("(1)Adicionar  (2)Visualizar (3)Remover livro: ");
-    while (scanf("%d", &escolha_lista) != 1 || (escolha_lista != 1 && escolha_lista != 3)) {
+    while (scanf("%d", &escolha_lista) != 1 || (escolha_lista != 1 && escolha_lista != 2 && escolha_lista != 3)) {
         int c;
         while ((c = getchar()) != '\n' && c != EOF) {}
         printf("Escolha inválida! Digite novamente: ");

@@ -8,6 +8,7 @@
 
 // Cria uma função que recebe dois textos (a e b) e devolve um int: 1 se forem iguais (ignorando maiúsculas/minúsculas)
 // ou 0 se forem diferentes. O const só promete que a função não vai alterar os textos originais que chegaram nela.
+
 int mesmo_genero(const char *a, const char *b) {
     int i = 0;
     while (a[i] != '\0' && b[i] != '\0') {
