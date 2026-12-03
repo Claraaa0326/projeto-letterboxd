@@ -18,14 +18,19 @@ int main() {
 
     while(escolha != 6){
 
-        printf("\n\n_______ESTANTE COMPARTILHADA_______\n\n");
-        printf("_______MENU_______\n");
-        printf("1- Fazer review 📝\n");
-        printf("2- Cadastrar novo livro 📖\n");
-        printf("3- Listas de desejos ✨\n");
-        printf("4- Minhas reviews 📚\n");
-        printf("5- Relatório 📊\n");
-        printf("6- Sair 🚪\n\n");
+        while(escolha != 6){
+        printf("\n\n========================================================\n");
+        printf("         Bem-vindos à nossa biblioteca virtual         \n");
+        printf("                  Ela Lia Clara Lia                     \n");
+        printf("========================================================\n");
+        printf("                       ~ MENU ~                         \n\n");
+        printf("   1- Fazer review📝\n");
+        printf("   2- Cadastrar novo livro📖\n");
+        printf("   3- Listas de desejos✨\n");
+        printf("   4- Minhas reviews📚\n");
+        printf("   5- Relatório🎀\n");
+        printf("   6- Sair🤎\n");
+        printf("\n========================================================\n");
         
         printf("Escolha uma opção: ");
         scanf("%d", &escolha);
@@ -55,4 +60,5 @@ int main() {
         }
     }
     return 0;
+}
 }
